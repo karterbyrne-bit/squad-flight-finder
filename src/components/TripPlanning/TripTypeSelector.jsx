@@ -60,7 +60,7 @@ export const TripTypeSelector = ({ tripType, onChange }) => {
           <button
             key={id}
             onClick={() => toggleType(id)}
-            className={`p-3 rounded-xl border-2 transition-all ${
+            className={`relative p-3 rounded-xl border-2 transition-all ${
               isSelected(id)
                 ? 'border-purple-500 bg-gradient-to-br from-purple-50 to-pink-50 shadow-md'
                 : 'border-gray-200 bg-white hover:border-gray-300'

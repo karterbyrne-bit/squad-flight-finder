@@ -36,11 +36,14 @@ export default function FlightCard({
   // Format flight duration
   const formatDuration = duration => {
     if (!duration) return 'N/A';
-    const match = duration.match(/PT(\d+)H(\d+)M/);
-    if (!match) return duration;
-    const hours = parseInt(match[1]);
-    const minutes = parseInt(match[2]);
-    return `${hours}h ${minutes}m`;
+    const hoursMatch = duration.match(/(\d+)H/);
+    const minutesMatch = duration.match(/(\d+)M/);
+    const hours = hoursMatch ? parseInt(hoursMatch[1]) : 0;
+    const minutes = minutesMatch ? parseInt(minutesMatch[1]) : 0;
+    if (hours && minutes) return `${hours}h ${minutes}m`;
+    if (hours) return `${hours}h`;
+    if (minutes) return `${minutes}m`;
+    return duration;
   };
 
   // Format time from ISO datetime

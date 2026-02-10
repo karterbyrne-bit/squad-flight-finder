@@ -694,7 +694,6 @@ export default function HolidayPlanner() {
         {/* Step 2: Destination Selection */}
         {step === 2 && !showResults && (
           <>
-            {console.log('🗺️ Rendering DestinationList', { step, showResults })}
             <DestinationList
               destinations={destinationsToShow}
               loading={loadingDestinations}
@@ -721,11 +720,6 @@ export default function HolidayPlanner() {
         {/* Step 2: Flight Results */}
         {step === 2 && showResults && (
           <>
-            {console.log('🎨 Rendering FlightResults component', {
-              step,
-              showResults,
-              destination,
-            })}
             <FlightResults
               flightData={flightData}
               travelers={travelers}
