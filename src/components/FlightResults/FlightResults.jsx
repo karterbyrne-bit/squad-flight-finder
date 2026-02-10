@@ -15,18 +15,9 @@ export default function FlightResults({
   destination,
   dateFrom,
   dateTo,
-  fairnessDetails,
+  fairnessDetails: _fairnessDetails,
   onBack,
 }) {
-  console.log('🎯 FlightResults rendered:', {
-    flightData,
-    travelers: travelers?.length,
-    destination,
-    dateFrom,
-    dateTo,
-    fairnessDetails,
-  });
-
   // Get all travelers with their flight data (or null if no flights)
   const allTravelers = useMemo(() => {
     return travelers.map(traveler => {
@@ -43,20 +34,11 @@ export default function FlightResults({
   const travelersWithoutFlights = allTravelers.filter(t => !t.hasFlights);
   const hasAnyResults = travelersWithFlights.length > 0;
 
-  console.log('📈 Flight results analysis:', {
-    total: allTravelers.length,
-    withFlights: travelersWithFlights.length,
-    withoutFlights: travelersWithoutFlights.length,
-    hasAnyResults,
-  });
-
   // Calculate flight combinations
   const combinations = useMemo(() => {
     if (!hasAnyResults) return [];
     return calculateFlightCombinations(flightData, travelers);
   }, [flightData, travelers, hasAnyResults]);
-
-  console.log('🎯 Calculated combinations:', combinations);
 
   if (!hasAnyResults) {
     return (

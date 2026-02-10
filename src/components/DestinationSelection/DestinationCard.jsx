@@ -5,10 +5,8 @@ import { TripTypeBadge, FairnessBadge } from '../shared/Badge';
 export const DestinationCard = ({ destination, dateTo, isSelected, onClick }) => {
   const { city, avgPrice, minPrice, maxPrice, deviation, fairnessScore, types } = destination;
 
-  console.log(`🏙️ DestinationCard for ${city}:`, { fairnessScore, destination });
-
   // Determine fairness level and color
-  const getFairnessLevel = (score) => {
+  const getFairnessLevel = score => {
     if (score >= 90) return { level: 'Excellent', color: 'text-green-600', bg: 'bg-green-500' };
     if (score >= 75) return { level: 'Good', color: 'text-blue-600', bg: 'bg-blue-500' };
     if (score >= 60) return { level: 'Fair', color: 'text-yellow-600', bg: 'bg-yellow-500' };
@@ -17,8 +15,6 @@ export const DestinationCard = ({ destination, dateTo, isSelected, onClick }) =>
   };
 
   const fairnessLevel = fairnessScore !== undefined ? getFairnessLevel(fairnessScore) : null;
-
-  console.log(`   fairnessLevel for ${city}:`, fairnessLevel);
 
   return (
     <button
@@ -75,24 +71,25 @@ export const DestinationCard = ({ destination, dateTo, isSelected, onClick }) =>
         </div>
         <div className="flex items-center justify-between text-xs">
           <span className="text-gray-600">Range:</span>
-          <span className="font-semibold text-gray-700">£{minPrice}-£{maxPrice}</span>
+          <span className="font-semibold text-gray-700">
+            £{minPrice}-£{maxPrice}
+          </span>
         </div>
       </div>
 
       {/* Type and Fairness Badges */}
       <div className="flex flex-wrap gap-1">
-        {types && types.slice(0, 2).map((type) => (
-          <span
-            key={type}
-            className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-              isSelected
-                ? 'bg-purple-200 text-purple-700'
-                : 'bg-gray-100 text-gray-600'
-            }`}
-          >
-            {type}
-          </span>
-        ))}
+        {types &&
+          types.slice(0, 2).map(type => (
+            <span
+              key={type}
+              className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                isSelected ? 'bg-purple-200 text-purple-700' : 'bg-gray-100 text-gray-600'
+              }`}
+            >
+              {type}
+            </span>
+          ))}
         <FairnessBadge deviation={deviation} />
       </div>
 
