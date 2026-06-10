@@ -349,12 +349,17 @@ export default function HolidayPlanner() {
         console.warn('API destination search failed, using curated list:', err);
       }
 
-      // Merge API destinations with curated list, preferring API results
-      const apiCodes = new Set(apiDestinations.map(d => d.code));
-      let mergedDestinations = [
-        ...apiDestinations,
-        ...curatedDestinations.filter(d => !apiCodes.has(d.code)),
-      ];
+      // Merge API destinations with curated list, preferring API results.
+      // Dedupe by airport code: the API returns the same destination once per
+      // origin airport queried, and the curated map aliases several cities to
+      // one airport (e.g. Alicante/Benidorm -> ALC), which caused duplicate
+      // cards, duplicate React keys, and double-priced destinations.
+      const seenCodes = new Set();
+      let mergedDestinations = [...apiDestinations, ...curatedDestinations].filter(d => {
+        if (seenCodes.has(d.code)) return false;
+        seenCodes.add(d.code);
+        return true;
+      });
 
       // IMPORTANT: Filter by trip type BEFORE pricing to reduce API calls
       // Trip type is now required and can be multiple types
